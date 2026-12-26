@@ -1,4 +1,4 @@
-// Service worker: starts downloads for the page button and the popup.
+// Background script (service worker in Chrome, event page in Firefox): starts downloads for the page button and the popup.
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type !== 'download') return
 
@@ -30,6 +30,9 @@ const pendingNames = new Map() // url -> file name
 let cleanupTimer
 
 function downloadAs(url, filename) {
+  // Firefox has no onDeterminingFilename and always honors the filename option
+  if (!chrome.downloads.onDeterminingFilename) return chrome.downloads.download({ url, filename })
+
   pendingNames.set(url, filename)
   if (!chrome.downloads.onDeterminingFilename.hasListener(suggestName)) {
     chrome.downloads.onDeterminingFilename.addListener(suggestName)
