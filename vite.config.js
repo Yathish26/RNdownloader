@@ -22,6 +22,14 @@ function firefoxBuild() {
       cpSync(outDir, firefoxDir, { recursive: true })
       const manifest = JSON.parse(readFileSync(`${outDir}/manifest.json`, 'utf8'))
       manifest.background = { scripts: [manifest.background.service_worker], type: manifest.background.type }
+      // Mozilla identifies the add-on by this id, so it must never change after the first submission
+      manifest.browser_specific_settings = {
+        gecko: {
+          id: 'red-note-downloader@rndownloader',
+          strict_min_version: '140.0', // first version that supports data_collection_permissions
+          data_collection_permissions: { required: ['none'] },
+        },
+      }
       writeFileSync(`${firefoxDir}/manifest.json`, JSON.stringify(manifest, null, 2))
     },
   }

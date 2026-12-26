@@ -14,7 +14,7 @@ Reopen the popup to see popup changes. After changing `content.js`, `background.
 
 ## Run it in Firefox
 
-Needs Firefox 121 or newer.
+Needs Firefox 140 or newer.
 
 1. `npm install`, then `npm run build`
 2. Open `about:debugging#/runtime/this-firefox`
